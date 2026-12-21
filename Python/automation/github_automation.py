@@ -65,7 +65,7 @@ def main():
     print(f'git_path : {git_path}')
     changes_today = input("Hi Good day what all changes you have made today? \n")
     branch = changes_today.replace(' ', '_')
-    commit_message = f"Auto-commit for {changes_today} on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
+    commit_message = f"Commit for {changes_today} on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
     try:
         auto_commit_and_push(git_path, branch, commit_message)
     except Exception as e:
