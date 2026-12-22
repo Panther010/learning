@@ -44,7 +44,7 @@ class TicTacToe:
 
         for r in range(3):
             for c in range(3):
-                self.buttons[r][c].config(text=" ")
+                self.buttons[r][c].config(text=" ", state="normal", bg="white", highlightbackground="white")
 
     def check_wins(self):
         win_conditions = [
@@ -68,15 +68,14 @@ class TicTacToe:
                 self.buttons[r3][c3]["text"] == self.current_player
             ):
                 for r, c in line:
-                    self.buttons[r][c].config(bg="lightgreen", highlightbackground="lightgreen")
+                    self.buttons[r][c].config(bg="lightgreen", highlightbackground="lightgreen", disabledforeground="black")
                 return True
-        print(win_conditions)
         return False
 
     def disable_board(self):
         for r in range(3):
             for c in range(3):
-                self.buttons[r][c].config(state="disabled")
+                self.buttons[r][c].config(state="disabled", disabledforeground="black")
 
 
     def user_input(self, row, col):
