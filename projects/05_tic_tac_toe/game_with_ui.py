@@ -18,7 +18,7 @@ class TicTacToe:
         frame = tk.Frame(self.board)
         frame.pack()
 
-        self.buttons = [[None] * 3 for _ in range(3)]
+        self.buttons = [[" "] * 3 for _ in range(3)]
 
         for r in range(3):
             for c in range(3):
@@ -33,19 +33,45 @@ class TicTacToe:
                  btn.grid(row=r, column=c)
                  self.buttons[r][c] = btn
 
+        reset_button = tk.Button(self.board, text="Reset Game", font=("Arial", 12), command=self.reset_game)
+        reset_button.pack(pady=10)
+
+    def reset_game(self):
+        self.current_player = "X"
+        self.counter = 0
+        self.turn_label.config(text=f"{self.current_player}'s turn")
+        self.status_label.config(text="")
+
+        for r in range(3):
+            for c in range(3):
+                self.buttons[r][c].config(text=" ")
+
     def check_wins(self):
         win_conditions = [
-            [self.buttons[0][0]["text"], self.buttons[0][1]["text"], self.buttons[0][2]["text"]],
-            [self.buttons[1][0]["text"], self.buttons[1][1]["text"], self.buttons[1][2]["text"]],
-            [self.buttons[2][0]["text"], self.buttons[2][1]["text"], self.buttons[2][2]["text"]],
-            [self.buttons[0][0]["text"], self.buttons[1][0]["text"], self.buttons[2][0]["text"]],
-            [self.buttons[0][1]["text"], self.buttons[1][1]["text"], self.buttons[2][1]["text"]],
-            [self.buttons[0][2]["text"], self.buttons[1][2]["text"], self.buttons[2][2]["text"]],
-            [self.buttons[0][0]["text"], self.buttons[1][1]["text"], self.buttons[2][2]["text"]],
-            [self.buttons[0][2]["text"], self.buttons[1][1]["text"], self.buttons[2][0]["text"]],
+            [(0,0), (0,1), (0,2)],
+            [(1,0), (1,1), (1,2)],
+            [(2,0), (2,1), (2,2)],
+            [(0,0), (1,0), (2,0)],
+            [(0,1), (1,1), (2,1)],
+            [(0,2), (1,2), (2,2)],
+            [(0,0), (1,1), (2,2)],
+            [(0,2), (1,1), (2,0)]
         ]
+
+        for line in win_conditions:
+            r1, c1 = line[0]
+            r2, c2 = line[1]
+            r3, c3 = line[2]
+
+            if (self.buttons[r1][c1]["text"] == self.current_player and
+                self.buttons[r2][c2]["text"] == self.current_player and
+                self.buttons[r3][c3]["text"] == self.current_player
+            ):
+                for r, c in line:
+                    self.buttons[r][c].config(bg="lightgreen", highlightbackground="lightgreen")
+                return True
         print(win_conditions)
-        return [self.current_player] * 3 in win_conditions
+        return False
 
     def disable_board(self):
         for r in range(3):
@@ -54,8 +80,7 @@ class TicTacToe:
 
 
     def user_input(self, row, col):
-        # clicked_button = self.buttons[row][col]
-        # clicked_button.config(text=self.player)
+
         if self.buttons[row][col]["text"] == " ":
             self.buttons[row][col].config(text=self.current_player)
 
@@ -79,8 +104,6 @@ class TicTacToe:
             self.turn_label.config(text=f"{self.current_player}'s turn", font=("Arial", 18), fg="black")
         else:
             self.status_label.config(text="Spot taken! Pick another square.", fg="red")
-
-
 
 
     def main(self):
