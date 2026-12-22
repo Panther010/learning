@@ -20,7 +20,7 @@ class TicTacToe:
         """
         try:
             row, col = map(int, input("Enter row and column separated by a space: ").split())
-            if not self.valid_input:
+            if not self.valid_input(row, col):
                 print("Invalid move: coordinates out of bounds (0-2) or cell already taken.")
                 return False
 
