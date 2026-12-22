@@ -11,6 +11,9 @@ class TicTacToe:
                 print("---|-----|---")
 
     def user_input(self, board, player) -> bool:
+        """
+        Take user input and validate in case valid input return true in case input is invalid it return False.
+        """
         row, col = map(int, input("Enter row and column separated by a space: ").split())
         try:
             if board[row][col] == " ":
@@ -48,6 +51,7 @@ class TicTacToe:
             player = "X" if counter % 2 == 0 else "O"
             print(f"{player}'S turn")
             if self.user_input(board, player):
+                # increase the counter only when there is a valid input
                 counter += 1
 
             # Checking if player has won the game
